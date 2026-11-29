@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Naap video scenes</title>
+<style>
+@font-face { font-family: Mukta; font-weight: 400; src: url(fonts/mukta-latin-400-normal.woff2); }
+@font-face { font-family: Mukta; font-weight: 600; src: url(fonts/mukta-latin-600-normal.woff2); }
+@font-face { font-family: Mukta; font-weight: 700; src: url(fonts/mukta-latin-700-normal.woff2); }
+@font-face { font-family: Mukta; font-weight: 800; src: url(fonts/mukta-latin-800-normal.woff2); }
+@font-face { font-family: Mukta; font-weight: 400; unicode-range: U+0900-097F, U+200C-200D, U+25CC; src: url(fonts/mukta-devanagari-400-normal.woff2); }
+@font-face { font-family: Mukta; font-weight: 600; unicode-range: U+0900-097F, U+200C-200D, U+25CC; src: url(fonts/mukta-devanagari-600-normal.woff2); }
+@font-face { font-family: Mukta; font-weight: 700; unicode-range: U+0900-097F, U+200C-200D, U+25CC; src: url(fonts/mukta-devanagari-700-normal.woff2); }
+@font-face { font-family: Mukta; font-weight: 800; unicode-range: U+0900-097F, U+200C-200D, U+25CC; src: url(fonts/mukta-devanagari-800-normal.woff2); }
+@font-face { font-family: Rozha; src: url(fonts/rozha-one-latin-400-normal.woff2); }
+@font-face { font-family: Rozha; unicode-range: U+0900-097F, U+200C-200D, U+25CC; src: url(fonts/rozha-one-devanagari-400-normal.woff2); }
+:root { --paper:#f5f7f6; --ink:#1a1c23; --muted:#5b6270; --faint:#8a909c; --rule:#d9dee7; --blue:#1f3a93; --tape:#f2c12e; --red:#c8202f; --green:#2f7d59; --card:#fff; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { width:1920px; height:1080px; overflow:hidden; font-family: Mukta, sans-serif; color: var(--ink); background:#000; }
+#stage { position:absolute; inset:0; overflow:hidden; }
+.scene { position:absolute; inset:0; display:none; }
+.abs { position:absolute; }
+.tapewin { position:absolute; left:0; right:0; height:150px; overflow:hidden; }
+.tape { position:absolute; top:0; bottom:0; left:50%; border-radius:6px; background-color: var(--tape);
+  background-image: linear-gradient(90deg, rgba(26,28,35,.85) 0 3px, transparent 3px), linear-gradient(90deg, rgba(26,28,35,.55) 0 2px, transparent 2px), linear-gradient(90deg, rgba(26,28,35,.3) 0 2px, transparent 2px);
+  background-size: 120px 46%, 60px 30%, 15px 16%; background-repeat: repeat-x; }
+.tape span { position:absolute; bottom:12px; transform:translateX(-50%); font-weight:700; font-size:34px; color: rgba(26,28,35,.85); font-variant-numeric: tabular-nums; }
+.tape span.five { color: var(--red); }
+.cursor { position:absolute; left:50%; top:-10px; bottom:-10px; width:4px; margin-left:-2px; background: var(--red); }
+.card { background: var(--card); border:2px solid var(--rule); border-radius: 22px; }
+.big { font-weight:800; letter-spacing:-1px; }
+.cap { font-size: 26px; color: var(--faint); }
+.box { position:absolute; background:#fff; border:3px solid var(--ink); border-radius:22px; padding:26px 28px; }
+.box h3 { font-size:36px; font-weight:800; margin-bottom:6px; }
+.box p { font-size:27px; line-height:1.32; color: var(--muted); }
+.chip { display:inline-block; padding:6px 18px; border-radius:999px; font-size:28px; font-weight:700; margin-right:10px; }
+.slate li { font-size: 30px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- HOOK -->
+  <section class="scene" id="hook" style="background: var(--blue); color:#fff;">
+    <p class="abs big" id="h-word" style="left:0; right:0; top:200px; text-align:center; font-size:150px; color:#fff;"></p>
+    <p class="abs" id="h-num" style="left:0; right:0; top:390px; text-align:center; font-size:64px; font-weight:700; color: var(--tape);"></p>
+    <div class="tapewin" id="h-tapewin" style="top:560px;"><div class="tape" id="h-tape"></div><div class="cursor"></div></div>
+    <p class="abs big" id="h-line1" style="left:150px; top:770px; font-size:78px;">Both hands on the tape.</p>
+    <p class="abs big" id="h-line2" style="left:150px; top:870px; font-size:78px; color: var(--tape);">The numbers go into memory.</p>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="scene" id="problem" style="background: var(--paper);">
+    <p class="abs big" id="p-title" style="left:150px; top:120px; font-size:84px; max-width:1600px; line-height:1.05;"></p>
+    <div id="p-stats">
+      <div class="abs card p-stat" style="left:150px; top:330px; width:370px; height:300px; padding:36px;"><p class="big" style="font-size:92px; line-height:1;">11M</p><p style="font-size:32px; margin-top:16px;">custom tailors in India</p></div>
+      <div class="abs card p-stat" style="left:560px; top:330px; width:370px; height:300px; padding:36px;"><p class="big" style="font-size:92px; line-height:1;">71%</p><p style="font-size:32px; margin-top:16px;">are women</p></div>
+      <div class="abs card p-stat" style="left:970px; top:330px; width:370px; height:300px; padding:36px;"><p class="big" style="font-size:92px; line-height:1;">8 in 10</p><p style="font-size:32px; margin-top:16px;">work alone, self-employed</p></div>
+      <div class="abs card p-stat" style="left:1380px; top:330px; width:390px; height:300px; padding:36px;"><p class="big" style="font-size:92px; line-height:1;">₹6,000</p><p style="font-size:32px; margin-top:16px;">median a month</p></div>
+      <p class="abs cap" id="p-src" style="left:150px; top:680px;">Data For India, from PLFS Jan–Dec 2025</p>
+    </div>
+    <div id="p-fail">
+      <div class="abs card p-f" style="left:150px; top:360px; width:520px; height:250px; padding:40px; border-color: var(--red);"><p style="font-size:40px; font-weight:800; color: var(--red);">One wrong number</p><p style="font-size:34px; margin-top:12px;">A remake, or spoiled fabric</p></div>
+      <div class="abs card p-f" style="left:700px; top:360px; width:520px; height:250px; padding:40px; border-color: var(--red);"><p style="font-size:40px; font-weight:800; color: var(--red);">One lost page</p><p style="font-size:34px; margin-top:12px;">Measure a regular customer again</p></div>
+      <div class="abs card p-f" style="left:1250px; top:360px; width:520px; height:250px; padding:40px; border-color: var(--red);"><p style="font-size:40px; font-weight:800; color: var(--red);">One missed date</p><p style="font-size:34px; margin-top:12px;">Another trip for the customer</p></div>
+      <p class="abs" id="p-typed" style="left:150px; top:720px; font-size:44px; font-weight:700; max-width:1600px;">Typing apps make her put the tape down after every number.</p>
+    </div>
+  </section>
+
+  <!-- INTRO (b-roll is overlaid by ffmpeg into the frame on the right) -->
+  <section class="scene" id="intro" style="background: var(--paper);">
+    <p class="abs" id="i-mark" style="left:150px; top:170px; font-family: Rozha; font-size:170px; line-height:1; color: var(--blue);">नाप <span style="font-family: Mukta; font-weight:700; font-size:60px; color: var(--muted);">Naap</span></p>
+    <p class="abs big" id="i-line" style="left:150px; top:420px; font-size:70px; line-height:1.08; width:640px;">The measurement book that writes itself.</p>
+    <ul class="abs" id="i-list" style="left:150px; top:700px; width:640px; list-style:none;">
+      <li class="i-li" style="font-size:36px; margin-bottom:14px;"><b>One tap</b> per fitting</li>
+      <li class="i-li" style="font-size:36px; margin-bottom:14px;"><b>Speak</b> the way tailors speak</li>
+      <li class="i-li" style="font-size:36px;"><b>Every number</b> checked and read back</li>
+    </ul>
+    <div class="abs" id="i-frame" style="left:880px; top:150px; width:900px; height:780px; border-radius:24px; background:#e6eaef; border:2px solid var(--rule); overflow:hidden;">
+      <img class="i-shot" src="img/today.jpg" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position: top center;">
+      <img class="i-shot" src="img/measure.jpg" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position: top center;">
+      <img class="i-shot" src="img/history.jpg" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position: top center;">
+      <img class="i-shot" src="img/slip.jpg" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position: top center;">
+    </div>
+  </section>
+
+  <!-- DEMO SLATE (rough cut only) -->
+  <section class="scene" id="slate" style="background: #fff;">
+    <p class="abs big" style="left:120px; top:90px; font-size:64px; color: var(--red);">Live demo goes here: record it on your Mac</p>
+    <p class="abs" style="left:120px; top:180px; font-size:32px; color: var(--muted);">Rough-cut placeholder. Follow docs/video/RECORDING_GUIDE.md, then run assemble.sh with your recording.</p>
+    <ol class="abs slate" style="left:160px; top:270px; width:1650px;">
+      <li>Tap the mic, then say “सुनीता जी का ब्लाउज”</li>
+      <li>“लंबाई साढ़े चौदह”, then “छाती छत्तीस, कमर तेईस”. The app asks: “कमर तेईस? पिछली बार बत्तीस था। सही है?”</li>
+      <li>“नहीं, बत्तीस”, then “ऊपर की छाती चौंतीस, कंधा पौने पंद्रह”</li>
+      <li>“बांह लंबाई दस, गोला बारह, आर्महोल सवा सोलह”, then “गला आगे सात पीछे नौ, पॉइंट दस”</li>
+      <li>“डिलीवरी पंद्रह तारीख, दाम साढ़े छह सौ, दो सौ एडवांस”</li>
+      <li>“सेव करो”, then “हाँ”. Show the slip and the WhatsApp message</li>
+      <li>Today board: tap Ask, then say “आज किसकी डिलीवरी है?”</li>
+    </ol>
+    <p class="abs" id="s-time" style="right:120px; bottom:80px; font-size:40px; font-weight:800; color: var(--faint);"></p>
+  </section>
+
+  <!-- TECH -->
+  <section class="scene" id="tech" style="background: var(--paper);">
+    <p class="abs big" id="t-title" style="left:120px; top:90px; font-size:76px;">Numbers never come from an AI guess</p>
+    <div class="box t-b" style="left:120px; top:290px; width:380px; height:330px;"><h3>Hear</h3><p>Browser speech recognition, free by default<br><br>or Sarvam Saaras for Indian accents</p></div>
+    <div class="box t-b" style="left:560px; top:290px; width:420px; height:330px; border-color: var(--blue); border-width:4px;"><h3 class="blue" style="color: var(--blue);">Understand</h3><p>Hinglish engine<br><b style="color: var(--ink);">“साढ़े चौदह” → 14½</b><br>keeps the exact words each number came from</p></div>
+    <div class="box t-b" style="left:1040px; top:290px; width:360px; height:330px;"><h3>Check</h3><p>Usual range for the garment<br><br>Change since the last fitting</p></div>
+    <div class="box t-b" style="left:1460px; top:290px; width:340px; height:330px;"><h3>Confirm</h3><p>Chime and read-back<br><br>“हाँ” saves the order</p></div>
+    <p class="abs t-a" style="left:510px; top:420px; font-size:50px; color: var(--faint);">→</p>
+    <p class="abs t-a" style="left:992px; top:420px; font-size:50px; color: var(--faint);">→</p>
+    <p class="abs t-a" style="left:1412px; top:420px; font-size:50px; color: var(--faint);">→</p>
+    <div class="box" id="t-llm" style="left:120px; top:680px; width:1110px; height:200px; border-style:dashed; border-color: var(--faint);"><h3>Optional LLM assist</h3><p>Tidies style notes and names an unfamiliar word. A number it suggests is kept only if our own reader finds it in the transcript.</p></div>
+    <div class="abs" id="t-facts" style="left:1290px; top:690px; width:520px;">
+      <p style="font-size:32px; line-height:1.5;"><b>78</b> automated tests<br><b>2</b> browser tests that speak<br><b>1</b> Docker container<br><b>0</b> API keys needed</p>
+    </div>
+  </section>
+
+  <!-- IMPACT -->
+  <section class="scene" id="impact" style="background: var(--blue); color:#fff;">
+    <p class="abs big" id="m-1" style="left:150px; top:150px; font-size:80px; max-width:1600px; line-height:1.08;">For a tailor earning ₹6,000 a month, one avoided remake can be worth more than a month of Naap.</p>
+    <p class="abs" id="m-next" style="left:150px; top:520px; font-size:40px; font-weight:700; color: var(--tape);">Next</p>
+    <ul class="abs" style="left:150px; top:590px; list-style:none;">
+      <li class="m-li" style="font-size:52px; font-weight:700; margin-bottom:16px;">Marathi · Bengali · Tamil · Telugu</li>
+      <li class="m-li" style="font-size:52px; font-weight:700; margin-bottom:16px;">Offline, on-device speech</li>
+      <li class="m-li" style="font-size:52px; font-weight:700;">Rollout through tailoring schools and self-help groups</li>
+    </ul>
+  </section>
+
+  <!-- OUTRO -->
+  <section class="scene" id="outro" style="background: var(--blue); color:#fff;">
+    <p class="abs" id="o-mark" style="left:0; right:0; top:230px; text-align:center; font-family: Rozha; font-size:260px; line-height:1; color: var(--tape);">नाप</p>
+    <p class="abs big" id="o-tag" style="left:0; right:0; top:560px; text-align:center; font-size:76px;">Hands on the tape. Naap writes it down.</p>
+    <p class="abs" id="o-run" style="left:0; right:0; top:690px; text-align:center; font-size:38px; color:#dfe5f7;">docker compose up  →  localhost:3000</p>
+    <div class="tapewin" id="o-tapewin" style="bottom:0; height:110px;"><div class="tape" id="o-tape"></div></div>
+  </section>
+</div>
+
+<script>
+const INCH = 120, LEN = 62;
+function buildTape(el) {
+  el.style.width = (LEN * INCH) + 'px';
+  for (let i = 0; i < LEN; i++) {
+    const s = document.createElement('span');
+    s.textContent = i; s.style.left = (i * INCH) + 'px';
+    if (i % 5 === 0) s.className = 'five';
+    el.appendChild(s);
+  }
+}
+buildTape(document.getElementById('h-tape'));
+buildTape(document.getElementById('o-tape'));
+
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const easeInOut = (x) => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const prog = (t, a, b) => easeOut((t - a) / (b - a));
+function fadeUp(el, p, dy = 30) { el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * dy}px)`; }
+function inOut(t, a, b, c, d) { return Math.min(prog(t, a, b), 1 - prog(t, c, d)); }
+const $ = (id) => document.getElementById(id);
+
+const SCENES = {
+  hook: { dur: 10, render(t) {
+    const tw = $('h-tapewin');
+    tw.style.transform = `translateX(${(1 - easeOut(t / 1.0)) * -1920}px)`;
+    const words = [['साढ़े चौदह', '14½', 14.5, 1.0], ['छत्तीस', '36', 36, 2.5], ['पौने पंद्रह', '14¾', 14.75, 4.0]];
+    let val = 0, w = '', n = '', p = 0;
+    for (const [hw, nm, v, at] of words) {
+      if (t >= at) { w = hw; n = nm; }
+    }
+    // value moves with the word, eased over 0.7 s
+    let prevV = 0, curV = 0, startAt = 0;
+    for (const [, , v, at] of words) { if (t >= at) { prevV = curV; curV = v; startAt = at; } }
+    val = prevV + (curV - prevV) * easeInOut((t - startAt) / 0.7);
+    $('h-tape').style.transform = `translateX(${-val * INCH}px)`;
+    const wordP = t < 5.4 ? prog(t, startAt, startAt + 0.35) : 1 - prog(t, 5.4, 5.8);
+    $('h-word').textContent = w; $('h-num').textContent = n;
+    fadeUp($('h-word'), t >= 1 ? wordP : 0, 20); fadeUp($('h-num'), t >= 1 ? wordP : 0, 20);
+    fadeUp($('h-line1'), prog(t, 5.7, 6.3)); fadeUp($('h-line2'), prog(t, 7.2, 7.8));
+    $('hook').style.opacity = 1 - prog(t, 9.55, 10);
+  }},
+  problem: { dur: 20, render(t) {
+    const title = $('p-title');
+    title.textContent = t < 8.4 ? 'India has nearly 11 million custom tailors' : 'A blouse needs 8 or more numbers, written from memory';
+    fadeUp(title, t < 8.4 ? inOut(t, 0.1, 0.7, 7.8, 8.3) : inOut(t, 8.5, 9.1, 19.4, 19.9));
+    document.querySelectorAll('.p-stat').forEach((el, i) => fadeUp(el, inOut(t, 1.0 + i * 0.45, 1.6 + i * 0.45, 7.8, 8.3), 40));
+    fadeUp($('p-src'), inOut(t, 3.2, 3.8, 7.8, 8.3), 10);
+    document.querySelectorAll('.p-f').forEach((el, i) => fadeUp(el, inOut(t, 9.6 + i * 1.6, 10.2 + i * 1.6, 19.4, 19.9), 40));
+    fadeUp($('p-typed'), inOut(t, 15.4, 16.0, 19.4, 19.9), 20);
+  }},
+  intro: { dur: 15, render(t) {
+    fadeUp($('i-mark'), prog(t, 0.1, 0.8)); fadeUp($('i-line'), prog(t, 0.7, 1.4));
+    document.querySelectorAll('.i-li').forEach((el, i) => fadeUp(el, prog(t, 3 + i * 2.2, 3.6 + i * 2.2), 20));
+    fadeUp($('i-frame'), prog(t, 1.4, 2.0), 0);
+    // real app screens: slow push-in, 0.6 s crossfades
+    const shots = document.querySelectorAll('.i-shot'), seg = 3.25, start = 1.6;
+    shots.forEach((img, i) => {
+      const a = start + i * seg, z = a + seg + 0.6;
+      const vis = i === shots.length - 1 ? prog(t, a, a + 0.6) : Math.min(prog(t, a, a + 0.6), 1 - prog(t, z - 0.6, z));
+      img.style.opacity = i === 0 ? Math.min(1, 1 - prog(t, z - 0.6, z)) : vis;
+      const k = Math.max(0, Math.min(1, (t - a) / (seg + 0.6)));
+      img.style.transform = `scale(${1 + 0.06 * k})`;
+      img.style.transformOrigin = i % 2 ? '70% 20%' : '30% 20%';
+    });
+    $('intro').style.opacity = 1 - prog(t, 14.6, 15);
+  }},
+  slate: { dur: 80, render(t) { $('s-time').textContent = `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')} / 1:20`; }},
+  tech: { dur: 25, render(t) {
+    fadeUp($('t-title'), prog(t, 0.1, 0.7));
+    document.querySelectorAll('.t-b').forEach((el, i) => fadeUp(el, prog(t, 1.2 + i * 2.6, 1.8 + i * 2.6), 30));
+    document.querySelectorAll('.t-a').forEach((el, i) => { el.style.opacity = prog(t, 2.9 + i * 2.6, 3.4 + i * 2.6); });
+    fadeUp($('t-llm'), prog(t, 13.5, 14.1), 30);
+    fadeUp($('t-facts'), prog(t, 18.0, 18.6), 30);
+    $('tech').style.opacity = 1 - prog(t, 24.6, 25);
+  }},
+  impact: { dur: 20, render(t) {
+    fadeUp($('m-1'), inOut(t, 0.2, 0.9, 19.4, 19.9));
+    fadeUp($('m-next'), inOut(t, 8.0, 8.5, 19.4, 19.9), 10);
+    document.querySelectorAll('.m-li').forEach((el, i) => fadeUp(el, inOut(t, 8.6 + i * 2.4, 9.2 + i * 2.4, 19.4, 19.9), 24));
+  }},
+  outro: { dur: 8, render(t) {
+    fadeUp($('o-mark'), prog(t, 0.1, 0.9), 20); fadeUp($('o-tag'), prog(t, 1.0, 1.7)); fadeUp($('o-run'), prog(t, 2.2, 2.8), 10);
+    $('o-tapewin').style.transform = `translateX(${(1 - easeOut(t / 1.5)) * 1920}px)`;
+    $('o-tape').style.transform = `translateX(${-(14.5 + t * 0.6) * INCH}px)`;
+  }},
+};
+window.SCENES = SCENES;
+window.renderScene = (name, t) => {
+  document.querySelectorAll('.scene').forEach((s) => { s.style.display = s.id === name ? 'block' : 'none'; });
+  SCENES[name].render(t);
+  return SCENES[name].dur;
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.env
+data/
+*.db
+*.db-wal
+*.db-shm
+backend/app/static/
+.DS_Store
+e2e/screenshots/
+
+# video previews (sent separately, not part of the repo)
+docs/video/naap_rough_cut.*

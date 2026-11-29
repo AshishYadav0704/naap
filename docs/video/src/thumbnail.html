@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: Mukta; font-weight: 800; src: url(fonts/mukta-latin-800-normal.woff2); }
+@font-face { font-family: Mukta; font-weight: 800; unicode-range: U+0900-097F, U+200C-200D, U+25CC; src: url(fonts/mukta-devanagari-800-normal.woff2); }
+@font-face { font-family: Mukta; font-weight: 600; src: url(fonts/mukta-latin-600-normal.woff2); }
+@font-face { font-family: Rozha; src: url(fonts/rozha-one-latin-400-normal.woff2); }
+@font-face { font-family: Rozha; unicode-range: U+0900-097F, U+200C-200D, U+25CC; src: url(fonts/rozha-one-devanagari-400-normal.woff2); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1280px; height: 720px; overflow: hidden; background: #1f3a93; font-family: Mukta; position: relative; }
+.tape { position: absolute; left: 0; right: 0; top: 480px; height: 92px; background-color: #f2c12e;
+  background-image: linear-gradient(90deg, rgba(26,28,35,.85) 0 3px, transparent 3px), linear-gradient(90deg, rgba(26,28,35,.55) 0 2px, transparent 2px), linear-gradient(90deg, rgba(26,28,35,.3) 0 2px, transparent 2px);
+  background-size: 80px 46%, 40px 30%, 10px 16%; background-repeat: repeat-x; }
+.tape span { position: absolute; bottom: 8px; font-weight: 800; font-size: 26px; color: rgba(26,28,35,.85); transform: translateX(-50%); }
+.cursor { position: absolute; top: 465px; height: 122px; width: 6px; background: #c8202f; left: 529px; border-radius: 3px; }
+.mark { position: absolute; left: 70px; top: 40px; font-family: Rozha; font-size: 210px; line-height: 1; color: #f2c12e; }
+.line { position: absolute; left: 76px; top: 262px; font-weight: 800; font-size: 84px; line-height: 0.98; color: #fff; letter-spacing: -1px; width: 760px; }
+.sub { position: absolute; left: 80px; top: 610px; font-weight: 600; font-size: 34px; color: #dfe5f7; }
+.phone { position: absolute; right: 70px; top: 36px; height: 648px; border-radius: 28px; border: 6px solid #0f1b4a; box-shadow: 0 30px 60px rgba(0,0,0,.35); }
+</style></head><body>
+<div class="tape" id="tape"></div><div class="cursor"></div>
+<p class="mark">नाप</p>
+<p class="line">Speak the<br>measurements.</p>
+<p class="sub">Hands-free measurement book for tailors</p>
+<img class="phone" src="img/phone.png">
+<script>
+const t = document.getElementById('tape');
+for (let i = 0; i < 17; i++) { const s = document.createElement('span'); s.textContent = 8 + i; s.style.left = (i * 80 + 12) + 'px'; if ((8 + i) % 5 === 0) s.style.color = '#c8202f'; t.appendChild(s); }
+</script>
+</body></html>

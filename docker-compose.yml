@@ -1,0 +1,35 @@
+name: naap
+
+# docker compose up  ->  open http://localhost:3000
+# Works with no .env file and no API keys. Keys in .env only upgrade the voice
+# pipeline (see README: "Optional providers").
+services:
+  naap:
+    build: .
+    image: naap:local
+    ports:
+      - "3000:3000"
+    environment:
+      DATA_DIR: /data
+      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-true}
+      STT_PROVIDER: ${STT_PROVIDER:-auto}
+      LLM_PROVIDER: ${LLM_PROVIDER:-auto}
+      TTS_PROVIDER: ${TTS_PROVIDER:-auto}
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      SARVAM_STT_MODEL: ${SARVAM_STT_MODEL:-saaras:v3}
+      SARVAM_TTS_MODEL: ${SARVAM_TTS_MODEL:-bulbul:v3}
+      SARVAM_TTS_SPEAKER: ${SARVAM_TTS_SPEAKER:-shubh}
+      SARVAM_LLM_MODEL: ${SARVAM_LLM_MODEL:-sarvam-30b}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com/v1}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-6-luna}
+      OPENAI_STT_MODEL: ${OPENAI_STT_MODEL:-gpt-4o-mini-transcribe}
+      PROVIDER_TIMEOUT_SECONDS: ${PROVIDER_TIMEOUT_SECONDS:-20}
+    volumes:
+      - naap-data:/data
+    restart: unless-stopped
+
+volumes:
+  naap-data:

@@ -1,0 +1,15 @@
+**/node_modules
+**/dist
+**/__pycache__
+**/.pytest_cache
+**/*.pyc
+**/.venv
+backend/app/static
+data
+*.db
+.env
+.git
+docs
+qa
+*.mp4
+*.mov

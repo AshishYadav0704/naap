@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Naap · नाप — Pitch deck</title>
+<style>
+@font-face { font-family: Mukta; font-weight: 400; src: url(fonts/mukta-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: Mukta; font-weight: 500; src: url(fonts/mukta-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: Mukta; font-weight: 600; src: url(fonts/mukta-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: Mukta; font-weight: 700; src: url(fonts/mukta-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: Mukta; font-weight: 800; src: url(fonts/mukta-latin-800-normal.woff2) format("woff2"); }
+@font-face { font-family: Mukta; font-weight: 400; unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF; src: url(fonts/mukta-devanagari-400-normal.woff2) format("woff2"); }
+@font-face { font-family: Mukta; font-weight: 500; unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF; src: url(fonts/mukta-devanagari-500-normal.woff2) format("woff2"); }
+@font-face { font-family: Mukta; font-weight: 600; unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF; src: url(fonts/mukta-devanagari-600-normal.woff2) format("woff2"); }
+@font-face { font-family: Mukta; font-weight: 700; unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF; src: url(fonts/mukta-devanagari-700-normal.woff2) format("woff2"); }
+@font-face { font-family: Mukta; font-weight: 800; unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF; src: url(fonts/mukta-devanagari-800-normal.woff2) format("woff2"); }
+@font-face { font-family: Rozha; src: url(fonts/rozha-one-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: Rozha; unicode-range: U+0900-097F, U+200C-200D, U+25CC; src: url(fonts/rozha-one-devanagari-400-normal.woff2) format("woff2"); }
+
+:root {
+  --paper: #f5f7f6; --card: #fff; --ink: #1a1c23; --muted: #5b6270; --faint: #8a909c; --rule: #d9dee7;
+  --blue: #1f3a93; --blue-soft: #e7ebf7; --tape: #f2c12e; --tape-soft: #fdf3d3; --red: #c8202f; --red-soft: #fbe9ea;
+  --green: #2f7d59; --green-soft: #e4f2eb;
+}
+@page { size: 1280px 720px; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #ccc; }
+body { font-family: Mukta, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.slide { width: 1280px; height: 720px; padding: 54px 72px 64px; background: var(--paper); position: relative; overflow: hidden; page-break-after: always; break-after: page; }
+.slide:last-child { page-break-after: auto; }
+.foot { position: absolute; left: 72px; right: 72px; bottom: 26px; display: flex; justify-content: space-between; font-size: 14px; color: var(--faint); }
+.foot b { font-family: Rozha; font-weight: 400; color: var(--blue); font-size: 17px; margin-right: 6px; }
+h1 { font-size: 46px; line-height: 1.08; font-weight: 800; letter-spacing: -0.5px; max-width: 1040px; }
+h2 { font-size: 23px; font-weight: 700; margin-bottom: 8px; }
+p, li { font-size: 21px; line-height: 1.42; }
+.lede { font-size: 23px; color: var(--muted); margin-top: 12px; max-width: 980px; }
+.muted { color: var(--muted); }
+.faint { color: var(--faint); }
+.small { font-size: 16px; line-height: 1.4; }
+.src { position: absolute; left: 72px; right: 72px; bottom: 50px; font-size: 13px; color: var(--faint); }
+.grid { display: grid; gap: 22px; }
+.card { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 22px 24px; }
+.num { font-variant-numeric: tabular-nums; }
+.blue { color: var(--blue); } .red { color: var(--red); } .green { color: var(--green); }
+ul.clean { list-style: none; }
+ul.clean li { padding-left: 0; }
+.tape { height: 44px; border-radius: 4px; background-color: var(--tape);
+  background-image: linear-gradient(90deg, rgba(26,28,35,.85) 0 2px, transparent 2px), linear-gradient(90deg, rgba(26,28,35,.55) 0 1px, transparent 1px), linear-gradient(90deg, rgba(26,28,35,.3) 0 1px, transparent 1px);
+  background-size: 64px 48%, 32px 32%, 8px 18%; background-repeat: repeat-x; }
+.quote { font-size: 20px; color: var(--ink); font-weight: 600; }
+.chip { display: inline-block; border-radius: 999px; padding: 2px 12px; font-size: 16px; font-weight: 600; }
+table { border-collapse: collapse; width: 100%; }
+th { text-align: left; font-size: 16px; color: var(--muted); font-weight: 600; padding: 8px 12px; border-bottom: 2px solid var(--ink); }
+td { font-size: 17px; line-height: 1.32; padding: 9px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+td b { font-weight: 700; }
+.step { position: relative; }
+.step .n { font-size: 15px; font-weight: 700; color: var(--faint); }
+.arrow { color: var(--faint); font-size: 26px; align-self: center; text-align: center; }
+img.shot { border-radius: 12px; border: 1px solid var(--rule); display: block; }
+table.dense td { font-size: 15.5px; padding: 7px 10px; line-height: 1.28; }
+table.dense th { font-size: 15px; padding: 6px 10px; }
+.status .card { padding: 16px 18px; }
+.status .card h2 { font-size: 20px; margin-bottom: 6px; }
+.status .card li { font-size: 15px; line-height: 1.33; }
+.box { background: var(--card); border: 1.5px solid var(--ink); border-radius: 12px; padding: 12px 14px; font-size: 17px; line-height: 1.3; }
+.box h3 { font-size: 18px; font-weight: 700; margin-bottom: 2px; }
+.box.opt { border-style: dashed; border-color: var(--faint); }
+.box.core { border-color: var(--blue); border-width: 2px; }
+</style>
+</head>
+<body>
+
+<!-- 1. Title -->
+<section class="slide" style="background: var(--blue); color: #fff; padding-top: 70px;">
+  <p style="font-family: Rozha; font-size: 118px; line-height: 1; color: var(--tape);">नाप <span style="font-family: Mukta; font-weight: 600; font-size: 40px; color: #fff; letter-spacing: 1px;">Naap</span></p>
+  <h1 style="margin-top: 34px; font-size: 58px; max-width: 1000px;">The tailor talks. The measurement book writes itself.</h1>
+  <p class="lede" style="color: #dfe5f7; font-size: 25px; margin-top: 18px;">A hands-free, voice-first measurement book for India's 11 million neighbourhood tailors.</p>
+  <div class="tape" style="position: absolute; left: 0; right: 0; bottom: 118px; height: 54px; border-radius: 0;"></div>
+  <div style="position: absolute; left: 72px; right: 72px; bottom: 40px; display: flex; justify-content: space-between; font-size: 18px; color: #dfe5f7;">
+    <span>Scaler × Wispr Flow Hackathon 2026, Round 2 · Theme: Livelihoods and small business</span>
+    <span>Ashish Kumar Yadav</span>
+  </div>
+</section>
+
+<!-- 2. Problem -->
+<section class="slide">
+  <h1>Both hands are on the tape, so the numbers go into memory</h1>
+  <div class="grid" style="grid-template-columns: 1.05fr 1fr; margin-top: 30px; gap: 34px;">
+    <div>
+      <p>A saree blouse needs eight or more measurements, spoken the Indian way: <b>saadhe chaudah</b> (14½), <b>paune pandrah</b> (14¾).</p>
+      <p style="margin-top: 14px;">The tailor scribbles each number into a paper register between measurements, or writes them all later from memory. Delivery dates go into the same notebook.</p>
+      <p style="margin-top: 14px;" class="muted">Existing tailor apps are typed forms: the tape goes down after every number. The pressure peaks before festivals and weddings, when orders pile up and mistakes cost the most.</p>
+    </div>
+    <div class="grid" style="gap: 14px;">
+      <div class="card"><h2 class="red">One wrong number</h2><p>A remake or spoiled fabric, paid for by the tailor.</p></div>
+      <div class="card"><h2 class="red">One lost page</h2><p>A regular customer has to be measured all over again.</p></div>
+      <div class="card"><h2 class="red">One missed date</h2><p>A late delivery and another trip for the customer.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span><b>नाप</b>Problem</span><span>2</span></div>
+</section>
+
+<!-- 3. Users -->
+<section class="slide">
+  <h1>11 million tailors, mostly women, mostly working alone</h1>
+  <div class="grid" style="grid-template-columns: repeat(4, 1fr); margin-top: 38px;">
+    <div class="card"><p class="num" style="font-size: 60px; font-weight: 800; line-height: 1;" >11M</p><p style="margin-top: 10px;">custom tailors in India in 2025, the largest source of manufacturing jobs</p></div>
+    <div class="card"><p class="num" style="font-size: 60px; font-weight: 800; line-height: 1;">71%</p><p style="margin-top: 10px;">are women, about 8 million, up from 45% in 2005</p></div>
+    <div class="card"><p class="num" style="font-size: 60px; font-weight: 800; line-height: 1;">8 in 10</p><p style="margin-top: 10px;">are self-employed, with nobody else to write the numbers down</p></div>
+    <div class="card"><p class="num" style="font-size: 60px; font-weight: 800; line-height: 1;">₹6,000</p><p style="margin-top: 10px;">median monthly earnings of a self-employed tailor; one remake hurts</p></div>
+  </div>
+  <p style="margin-top: 34px; max-width: 1060px;">Our first user is the self-employed tailor who stitches blouses, kurtis and salwars for her neighbourhood, often from home, and keeps a paper register. Uttar Pradesh, Maharashtra, Bihar and Andhra Pradesh together hold over a third of India's custom tailors.</p>
+  <p class="src">Source: Data For India, "The rise of custom tailoring" (Nileena Suresh, Oct 2025), from PLFS Jan–Dec 2025, NSO.</p>
+  <div class="foot"><span><b>नाप</b>Who has the problem</span><span>3</span></div>
+</section>
+
+<!-- 4. Solution -->
+<section class="slide">
+  <div class="grid" style="grid-template-columns: 1.25fr 0.75fr; gap: 40px;">
+    <div>
+      <h1 style="font-size: 44px;">One tap per fitting. Then the tailor just talks.</h1>
+      <ul class="clean" style="margin-top: 26px; display: grid; gap: 14px;">
+        <li><b>Speaks tailor.</b> Hindi, Hinglish or English; Hindi number words or digits; saadhe, paune, sawa, dedh, dhai; Devanagari or Latin script.</li>
+        <li><b>Hands stay on the tape.</b> Listening stays on for the whole fitting and pauses itself after a long silence.</li>
+        <li><b>Every number is confirmed.</b> A soft chime and a spoken read-back, "kamar battees", so the tailor never has to look.</li>
+        <li><b>Mistakes are caught before cutting.</b> Each value is checked against the usual range and this customer's last fitting, then confirmed by voice.</li>
+        <li><b>The register becomes a business.</b> Orders, a delivery board, WhatsApp messages and spoken questions like "aaj kiski delivery hai?"</li>
+      </ul>
+    </div>
+    <div style="display: flex; align-items: center; justify-content: center;">
+      <img class="shot" src="../screenshots/mobile-measure.png" style="height: 600px;" alt="Naap measuring screen on a phone">
+    </div>
+  </div>
+  <div class="foot"><span><b>नाप</b>Solution</span><span>4</span></div>
+</section>
+
+<!-- 5. Workflow -->
+<section class="slide">
+  <h1>The complete workflow a judge can run today</h1>
+  <p class="lede"><b class="blue">docker compose up</b>, open localhost:3000 in Chrome, tap the mic once, and speak. No API keys needed.</p>
+  <div class="grid" style="grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 30px;">
+    <div class="card step"><p class="n">1 · Who</p><p class="quote" style="margin-top: 6px;">"Sunita ji ka blouse"</p><p class="small muted" style="margin-top: 8px;">Finds Sunita Sharma in either script and loads her last blouse fitting.</p></div>
+    <div class="card step"><p class="n">2 · Measure</p><p class="quote" style="margin-top: 6px;">"Lambai saadhe chaudah, chhati chhattees…"</p><p class="small muted" style="margin-top: 8px;">11 blouse fields fill in checklist order. The tape slides to each value.</p></div>
+    <div class="card step" style="border-color: var(--red);"><p class="n">3 · Catch</p><p class="quote" style="margin-top: 6px;">"Kamar teis"</p><p class="small" style="margin-top: 8px;">Naap asks: <span class="red">"Kamar teis? Pichhli baar battees tha. Sahi hai?"</span> She says "nahi, battees". Fixed.</p></div>
+    <div class="card step"><p class="n">4 · Order</p><p class="quote" style="margin-top: 6px;">"Delivery 15 tareekh, daam saadhe chhah sau, 200 advance"</p><p class="small muted" style="margin-top: 8px;">Date, price and advance are filled in, plus any style note.</p></div>
+    <div class="card step" style="border-color: var(--green);"><p class="n">5 · Save</p><p class="quote" style="margin-top: 6px;">"Save karo" … "haan"</p><p class="small muted" style="margin-top: 8px;">Saves order N-1009 with a printable slip and a WhatsApp message.</p></div>
+  </div>
+  <p style="margin-top: 26px;" class="muted">Phrases are shown in Latin script here; in the app they are spoken in Hindi and recognised in Devanagari or Latin. Every saved number keeps the words it came from, so the tailor can always see why the app wrote it. The same flow works in English ("waist thirty two and a half"), by typing, or on a keypad.</p>
+  <div class="foot"><span><b>नाप</b>Product · implemented and demonstrated</span><span>5</span></div>
+</section>
+
+<!-- 6. Differentiation -->
+<section class="slide">
+  <h1>Built for how a tailor works, not for how a form works</h1>
+  <table style="margin-top: 28px;">
+    <tr><th style="width: 30%;"></th><th>Paper register</th><th>Typed tailor apps<br><span class="faint" style="font-weight: 400;">Tailo360, NoolTech, ezyTailor, Darzee</span></th><th style="color: var(--blue);">Naap</th></tr>
+    <tr><td>How numbers get in</td><td>Pen, between measurements</td><td>Typing and tapping</td><td class="blue"><b>Speaking, while measuring</b></td></tr>
+    <tr><td>Hands stay on the tape</td><td>No</td><td>No</td><td class="blue"><b>Yes, one tap per fitting</b></td></tr>
+    <tr><td>"saadhe chaudah" becomes 14½</td><td>In the tailor's head</td><td>Tailor converts and types it</td><td class="blue"><b>Yes, Hindi and English</b></td></tr>
+    <tr><td>Wrong number caught at the moment of measuring</td><td>Only by memory</td><td>Only by the tailor reading</td><td class="blue"><b>Range + last-fitting check, confirmed by voice</b></td></tr>
+    <tr><td>Old measurements kept</td><td>Until the page is lost</td><td>Yes</td><td class="blue"><b>Yes, every fitting versioned</b></td></tr>
+  </table>
+  <p style="margin-top: 22px;">Our moat is the craft knowledge in the engine: Indian number grammar, tailoring vocabulary in two scripts, garment checklists and their plausible ranges. On top of that, a voice loop that mutes itself while speaking and never needs a second tap.</p>
+  <p class="src">Competitor descriptions from their Google Play / App Store listings (Nov 2026).</p>
+  <div class="foot"><span><b>नाप</b>Why voice, why Naap</span><span>6</span></div>
+</section>
+
+<!-- 7. Architecture -->
+<section class="slide">
+  <h1 style="font-size: 42px;">A deterministic voice pipeline, with AI only where it is safe</h1>
+  <div style="display: grid; grid-template-columns: 1fr 26px 1.15fr 26px 1fr 26px 1fr; align-items: stretch; margin-top: 30px; gap: 8px;">
+    <div class="box"><h3>1 · Hear</h3>Browser speech recognition (default, free)<br><span class="faint">or Sarvam Saaras v3 / OpenAI-compatible STT, using in-browser voice detection</span></div>
+    <div class="arrow">→</div>
+    <div class="box core"><h3>2 · Understand</h3>Hinglish measurement engine: numbers, fractions, fields, compounds, corrections, dates, commands. <b>Each value carries the words it came from.</b></div>
+    <div class="arrow">→</div>
+    <div class="box"><h3>3 · Check</h3>Range for the garment; change since this customer's last fitting; likely intended value (360 → 36)</div>
+    <div class="arrow">→</div>
+    <div class="box"><h3>4 · Confirm & save</h3>Chime + spoken read-back. "haan" saves to SQLite: customers, versioned measurement sets, orders</div>
+  </div>
+  <div class="grid" style="grid-template-columns: 1.2fr 1fr; gap: 26px; margin-top: 22px;">
+    <div class="box opt"><h3>Optional LLM assist</h3>Gemini, Sarvam or any OpenAI-compatible model tidies style notes into tags and names a field the engine did not know ("kamariya tees"). <b>A number it suggests is kept only if our own number reader finds it in the transcript.</b></div>
+    <div class="card" style="padding: 16px 20px;">
+      <ul class="clean small" style="display: grid; gap: 6px; font-size: 17px;">
+        <li>React + TypeScript web app, FastAPI API, one Docker image</li>
+        <li>Starts with zero keys; providers switch on by env var</li>
+        <li>78 backend tests + 2 browser tests that speak into the app</li>
+        <li>Keys stay on the server; audio is never stored</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span><b>नाप</b>Technology</span><span>7</span></div>
+</section>
+
+<!-- 8. Dependencies -->
+<section class="slide" style="padding-top: 40px;">
+  <h1 style="font-size: 38px;">What Naap depends on, what it costs, and what happens if it breaks</h1>
+  <table class="dense" style="margin-top: 16px;">
+    <tr><th style="width: 22%;">Dependency</th><th style="width: 20%;">Used for</th><th style="width: 26%;">Cost</th><th>If it gets costly or stops working</th></tr>
+    <tr><td><b>Browser speech recognition</b><br><span class="faint">Chrome, Edge, Safari</span></td><td>Default speech-to-text, Hindi and Indian English</td><td>₹0 to us; needs internet; audio goes to the browser's speech service</td><td>One env var switches to Sarvam. Keypad and typing always work.</td></tr>
+    <tr><td><b>Sarvam Saaras v3</b></td><td>Server speech-to-text for accents and noisy shops</td><td>₹30 per hour of audio, billed per second. About ₹0.33 per fitting at ~40 s of speech (our estimate)</td><td>Fall back to browser speech; an OpenAI-compatible STT is already supported.</td></tr>
+    <tr><td><b>Sarvam Bulbul v3</b></td><td>Natural Hindi voice for read-back</td><td>₹30 per 10,000 characters. About ₹0.8 per fitting with full read-back (estimate)</td><td>The browser's own voice is free; read-back can be turned off.</td></tr>
+    <tr><td><b>LLM</b><br><span class="faint">Gemini 3.5 Flash-Lite, Sarvam 30B, any OpenAI-compatible</span></td><td>Style-note tags; naming an unknown field word</td><td>Gemini has a free tier; paid from $0.30 per 1M input tokens. A few hundred tokens per call</td><td>Never required: the rule engine runs the whole flow and the app labels which engine was used.</td></tr>
+    <tr><td><b>WhatsApp links</b></td><td>Order and ready messages</td><td>₹0 (click-to-chat link, no API)</td><td>Plain text, so it can be copied to SMS, or the slip printed.</td></tr>
+  </table>
+  <p style="margin-top: 12px; font-size: 18px;"><b>The core loop of hearing, parsing, checking, confirming and saving needs no paid API.</b> Hosting is one container with SQLite, so there are no other services to fail.</p>
+  <p class="src" style="bottom: 48px;">Prices: docs.sarvam.ai/api/getting-started/pricing; ai.google.dev/gemini-api/docs/pricing (checked 29 Nov 2026).</p>
+  <div class="foot"><span><b>नाप</b>Dependencies and risk</span><span>8</span></div>
+</section>
+
+<!-- 9. Business model -->
+<section class="slide">
+  <h1>Free to start. Paid when it saves real money.</h1>
+  <div class="grid" style="grid-template-columns: 1fr 1fr 1fr; margin-top: 30px;">
+    <div class="card"><h2>Free</h2><p class="small" style="font-size: 18px;">Browser speech, unlimited fittings, one device, order board, printable slips, WhatsApp links. This is everything in the prototype today.</p></div>
+    <div class="card" style="border-color: var(--blue); border-width: 2px;"><h2 class="blue">Naap Plus · ₹99/month</h2><p class="small" style="font-size: 18px;">Planned. Sarvam speech for noisy shops and strong accents, cloud backup across devices, automatic WhatsApp updates for "ready" and "balance due", and branded slips. Natural Hindi voice as an add-on.</p></div>
+    <div class="card"><h2>Partner seats</h2><p class="small" style="font-size: 18px;">Planned. Sewing-machine brands, CSR skilling programmes and fabric retailers sponsor Plus for the tailors they train or supply.</p></div>
+  </div>
+  <div class="card" style="margin-top: 24px; background: var(--tape-soft); border-color: var(--tape);">
+    <h2>Unit economics of Plus (our estimate)</h2>
+    <p>A busy tailor does about 5 fittings a day, so about 130 a month. Speech-to-text costs 130 × ₹0.33 ≈ <b>₹43</b>, and hosting about <b>₹10</b>, which leaves about <b>₹46 gross margin on ₹99</b> (~46%) before payment fees. Bulbul read-back (~₹0.8 a fitting) is priced as an add-on, so Plus never runs at a loss.</p>
+  </div>
+  <div class="foot"><span><b>नाप</b>Business model</span><span>9</span></div>
+</section>
+
+<!-- 10. Market -->
+<section class="slide">
+  <h1>Market size, with the assumptions shown</h1>
+  <div class="grid" style="grid-template-columns: 1fr 1fr 1fr; margin-top: 30px;">
+    <div class="card"><p class="faint" style="font-size: 17px;">TAM · all custom tailors</p><p class="num" style="font-size: 50px; font-weight: 800; line-height: 1.05;">₹1,307 cr/yr</p><p class="small" style="margin-top: 8px; font-size: 18px;">11.0M tailors × ₹1,188 a year (Plus price)</p></div>
+    <div class="card"><p class="faint" style="font-size: 17px;">SAM · self-employed and online</p><p class="num" style="font-size: 50px; font-weight: 800; line-height: 1.05;">₹418 cr/yr</p><p class="small" style="margin-top: 8px; font-size: 18px;">8.8M self-employed (80%) × 40% with a smartphone and mobile internet = 3.5M tailors</p></div>
+    <div class="card" style="border-color: var(--blue); border-width: 2px;"><p class="faint" style="font-size: 17px;">SOM · 3-year target</p><p class="num blue" style="font-size: 50px; font-weight: 800; line-height: 1.05;">₹4.2 cr ARR</p><p class="small" style="margin-top: 8px; font-size: 18px;">1% of SAM paying = 35,000 tailors, with several times that on the free tier</p></div>
+  </div>
+  <ul style="margin-top: 26px; padding-left: 24px; display: grid; gap: 6px;">
+    <li class="small" style="font-size: 18px;">The tailor counts and self-employment share come from PLFS 2025 via Data For India.</li>
+    <li class="small" style="font-size: 18px;">The 40% online share is our assumption, close to GSMA's finding that 39% of Indian women use mobile internet. Smartphone-owning tailors in cities will be the first adopters.</li>
+    <li class="small" style="font-size: 18px;">Software spend only. Partner seats, payments and credit referrals are upside and not counted.</li>
+  </ul>
+  <p class="src">Sources: Data For India / PLFS 2025; GSMA Mobile Gender Gap Report 2025 (as reported by Dawn, May 2025). Price is our planned Plus price.</p>
+  <div class="foot"><span><b>नाप</b>Market</span><span>10</span></div>
+</section>
+
+<!-- 11. GTM -->
+<section class="slide">
+  <h1>Go-to-market: go where tailors already learn and buy</h1>
+  <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 28px;">
+    <div class="card"><h2>1. Season-led pilots (months 0–6)</h2><p class="small" style="font-size: 18px;">Wedding and festival season in Uttar Pradesh and Maharashtra, the two biggest tailor states. 50 tailors through local tailoring centres, onboarded on WhatsApp with a 60-second Hindi demo video.</p></div>
+    <div class="card"><h2>2. Training networks</h2><p class="small" style="font-size: 18px;">Teach Naap inside existing skilling programmes. One example is Usha Silai School, with 35,000+ schools in 584 districts and 13 lakh+ women trained. SHG federations and sewing-machine dealers can bundle a setup visit.</p></div>
+    <div class="card"><h2>3. Word of mouth through customers</h2><p class="small" style="font-size: 18px;">Every order already sends the customer a WhatsApp message and a slip. A "made with Naap" line (planned) turns each message into a referral to the next tailor.</p></div>
+    <div class="card"><h2>4. Supply-side partners</h2><p class="small" style="font-size: 18px;">Fabric shops and boutique chains that outsource stitching sponsor Plus seats, because fewer remakes protect their fabric and their delivery dates.</p></div>
+  </div>
+  <p style="margin-top: 20px;" class="small"><b>What we will measure:</b> weekly active tailors, fittings per week, share of numbers captured by voice without the keypad, flagged numbers corrected, and self-reported remakes.</p>
+  <p class="src" style="bottom: 46px;">Usha Silai School figures: Usha International e-brochure (2024).</p>
+  <div class="foot"><span><b>नाप</b>Go-to-market</span><span>11</span></div>
+</section>
+
+<!-- 12. Implemented / demonstrated / planned -->
+<section class="slide status" style="padding-top: 40px;">
+  <h1 style="font-size: 40px;">What is built, what the video shows, and what is planned</h1>
+  <div class="grid" style="grid-template-columns: 1.25fr 1fr 1fr; gap: 16px; margin-top: 18px;">
+    <div class="card" style="border-color: var(--green); border-width: 2px;"><h2 class="green">Implemented, in the repo</h2>
+      <ul style="padding-left: 20px; display: grid; gap: 4px;" class="small">
+        <li>Hands-free listening (hi-IN / en-IN): waveform, live transcript, self-muting, auto-pause</li>
+        <li>Hinglish engine: Hindi numbers 1–99, fractions, sau/hazaar, two scripts, corrections, cm → in</li>
+        <li>5 garment checklists with ranges and a last-fitting check</li>
+        <li>Voice confirm, reject, undo, skip, read-back, save</li>
+        <li>Customer match across scripts; phone, delivery, price, advance, notes by voice</li>
+        <li>Orders, versioned history, Today board, voice questions, slip, WhatsApp links</li>
+        <li>Optional Sarvam STT/TTS, LLM assist with evidence check; 78 + 2 tests</li>
+      </ul></div>
+    <div class="card" style="border-color: var(--blue); border-width: 2px;"><h2 class="blue">Demonstrated, in the video</h2>
+      <ul style="padding-left: 20px; display: grid; gap: 4px;" class="small">
+        <li>A live Hindi fitting in Chrome, hands-free</li>
+        <li>A flagged waist corrected by voice</li>
+        <li>Delivery, price and advance by voice</li>
+        <li>"Save" and "haan" lead to the slip and the WhatsApp message</li>
+        <li>A spoken question on the Today board</li>
+        <li><code>docker compose up</code> with no keys</li>
+      </ul></div>
+    <div class="card"><h2>Planned, not built</h2>
+      <ul style="padding-left: 20px; display: grid; gap: 4px;" class="small">
+        <li>Marathi, Bengali, Tamil, Telugu vocabularies</li>
+        <li>Offline PWA with on-device speech</li>
+        <li>WhatsApp Business API automation</li>
+        <li>Login, multi-device sync, karigar roles</li>
+        <li>Plus subscription and payments</li>
+        <li>"Made with Naap" line, pattern export, income records for credit</li>
+      </ul></div>
+  </div>
+  <p style="margin-top: 14px;" class="small"><b>Honest status:</b> no field pilot yet. The first milestone is a 10-tailor pilot that measures time per fitting and number errors against the paper register.</p>
+  <div class="foot"><span><b>नाप</b>Status</span><span>12</span></div>
+</section>
+
+<!-- 13. Roadmap and ask -->
+<section class="slide">
+  <h1>The next 90 days</h1>
+  <div class="grid" style="grid-template-columns: repeat(3, 1fr); margin-top: 30px;">
+    <div class="card"><h2>Days 0–30</h2><p class="small" style="font-size: 18px;">A 10-tailor pilot in two cities. Collect real phrasings from shops, measure time per fitting and errors caught, and tune the vocabulary.</p></div>
+    <div class="card"><h2>Days 30–60</h2><p class="small" style="font-size: 18px;">Marathi and Bengali vocabularies. An installable offline app with on-device speech. Automatic WhatsApp updates for ready orders.</p></div>
+    <div class="card"><h2>Days 60–90</h2><p class="small" style="font-size: 18px;">A partnership pilot with one training network. A Plus beta with Sarvam speech for noisy shops.</p></div>
+  </div>
+  <div class="card" style="margin-top: 26px; background: var(--blue); color: #fff; border: none;">
+    <h2 style="color: var(--tape);">What would help us most</h2>
+    <p>Introductions to tailoring training centres and SHG federations for pilots, speech-API credits, and mentors in vernacular voice UX.</p>
+  </div>
+  <div class="foot"><span><b>नाप</b>Roadmap</span><span>13</span></div>
+</section>
+
+<!-- 14. Close + sources -->
+<section class="slide" style="background: var(--blue); color: #fff;">
+  <p style="font-family: Rozha; font-size: 92px; line-height: 1; color: var(--tape);">नाप</p>
+  <h1 style="margin-top: 26px; font-size: 54px;">Hands on the tape. Naap writes it down.</h1>
+  <div style="margin-top: 40px; font-size: 15px; line-height: 1.55; color: #dfe5f7; max-width: 1130px;">
+    <p style="font-size: 17px; font-weight: 700; color: #fff; margin-bottom: 4px;">Sources</p>
+    <p style="font-size: 15px;">Data For India, "The rise of 'custom tailoring'", Nileena Suresh, 6 Oct 2025 (PLFS Jan–Dec 2025): dataforindia.com/custom-tailoring</p>
+    <p style="font-size: 15px;">GSMA, The Mobile Gender Gap Report 2025, as reported by Dawn (May 2025): dawn.com/news/1911146</p>
+    <p style="font-size: 15px;">Usha International, Usha Silai School e-brochure (2024): silaischoolinfo.usha.com</p>
+    <p style="font-size: 15px;">Sarvam AI pricing: docs.sarvam.ai/api/getting-started/pricing · Gemini API pricing: ai.google.dev/gemini-api/docs/pricing</p>
+    <p style="font-size: 15px;">Competitor features: Google Play / App Store listings for Tailo360, NoolTech, ezyTailor, Darzee (Nov 2026)</p>
+  </div>
+  <div style="position: absolute; left: 72px; right: 72px; bottom: 34px; display: flex; justify-content: space-between; font-size: 17px; color: #dfe5f7;">
+    <span>Ashish Kumar Yadav · Scaler × Wispr Flow Hackathon 2026</span><span>Code, README and demo video: see the submission</span>
+  </div>
+</section>
+
+</body>
+</html>

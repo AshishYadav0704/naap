@@ -1,0 +1,23 @@
+TITLE: Naap demo video
+FCM: NON-DROP FRAME
+
+001  AX       V     C        00:00:00:00 00:00:10:00 01:00:00:00 01:00:10:00
+* FROM CLIP NAME: hook.mp4
+
+002  AX       V     C        00:00:00:00 00:00:20:00 01:00:10:00 01:00:30:00
+* FROM CLIP NAME: problem.mp4
+
+003  AX       V     C        00:00:00:00 00:00:15:00 01:00:30:00 01:00:45:00
+* FROM CLIP NAME: intro.mp4
+
+004  AX       V     C        00:00:00:00 00:01:20:00 01:00:45:00 01:02:05:00
+* FROM CLIP NAME: YOUR_DEMO_RECORDING.mov
+
+005  AX       V     C        00:00:00:00 00:00:25:00 01:02:05:00 01:02:30:00
+* FROM CLIP NAME: tech.mp4
+
+006  AX       V     C        00:00:00:00 00:00:20:00 01:02:30:00 01:02:50:00
+* FROM CLIP NAME: impact.mp4
+
+007  AX       V     C        00:00:00:00 00:00:08:00 01:02:50:00 01:02:58:00
+* FROM CLIP NAME: outro.mp4

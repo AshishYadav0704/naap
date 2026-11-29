@@ -1,0 +1,157 @@
+1
+00:00:00,500 --> 00:00:03,500
+Saadhe chaudah. Chhattees. Paune pandrah.
+
+2
+00:00:03,700 --> 00:00:09,500
+This is how India's tailors measure:
+both hands on the tape, numbers held in memory.
+
+3
+00:00:10,300 --> 00:00:15,300
+India has nearly eleven million tailors,
+mostly women working alone,
+
+4
+00:00:15,300 --> 00:00:18,500
+earning about six thousand rupees a month.
+
+5
+00:00:18,700 --> 00:00:22,000
+A blouse needs eight or more numbers,
+scribbled between measurements.
+
+6
+00:00:22,200 --> 00:00:25,500
+One wrong number means a remake.
+A lost page means measuring again.
+
+7
+00:00:25,700 --> 00:00:29,700
+And typing apps make her put the tape down
+after every number.
+
+8
+00:00:30,300 --> 00:00:34,500
+Naap is a measurement book that writes itself.
+
+9
+00:00:34,700 --> 00:00:39,500
+She taps once, keeps both hands on the tape,
+and talks the way she always has.
+
+10
+00:00:39,700 --> 00:00:44,700
+Here it is, live, running locally
+with docker compose and no API keys.
+
+11
+00:00:46,000 --> 00:00:49,000
+[in Hindi] "Sunita ji's blouse"
+
+12
+00:00:49,000 --> 00:00:53,500
+Naap finds Sunita, in either script,
+and loads her last fitting.
+
+13
+00:00:54,000 --> 00:00:57,000
+[in Hindi] "Length, fourteen and a half"
+
+14
+00:00:57,500 --> 00:01:01,000
+[in Hindi] "Chest thirty-six, waist twenty-three"
+
+15
+00:01:01,000 --> 00:01:05,000
+[Naap] "Waist twenty-three? Last time it was
+thirty-two. Is that right?"
+
+16
+00:01:05,000 --> 00:01:07,500
+[in Hindi] "No, thirty-two"
+
+17
+00:01:07,500 --> 00:01:12,000
+Every number is checked against the last fitting,
+before the fabric is cut.
+
+18
+00:01:12,500 --> 00:01:17,000
+[in Hindi] "Upper chest thirty-four,
+shoulder fourteen and three quarters"
+
+19
+00:01:17,000 --> 00:01:23,000
+[in Hindi] "Sleeve length ten, round twelve,
+armhole sixteen and a quarter"
+
+20
+00:01:23,000 --> 00:01:28,000
+[in Hindi] "Neck: front seven, back nine. Apex ten."
+
+21
+00:01:28,000 --> 00:01:33,000
+Each number lands in the right field, with a chime
+and a read-back. She never has to look.
+
+22
+00:01:33,500 --> 00:01:39,000
+[in Hindi] "Delivery on the fifteenth,
+price six hundred fifty, two hundred advance"
+
+23
+00:01:39,500 --> 00:01:42,500
+[in Hindi] "Save it" ... "Yes"
+
+24
+00:01:42,500 --> 00:01:50,000
+The order is saved, with a printable slip
+and a WhatsApp message for the customer.
+
+25
+00:01:51,000 --> 00:01:55,000
+[in Hindi] "Whose delivery is due today?"
+
+26
+00:01:55,000 --> 00:02:04,500
+And the whole shop's day is one question away.
+
+27
+00:02:05,300 --> 00:02:10,000
+Speech comes from the browser for free,
+or from Sarvam for Indian accents.
+
+28
+00:02:10,200 --> 00:02:16,500
+A deterministic Hinglish engine turns every phrase
+into fields, and keeps the words each number came from.
+
+29
+00:02:16,700 --> 00:02:21,500
+Each value is checked against the garment's usual range
+and the customer's last fitting.
+
+30
+00:02:21,700 --> 00:02:29,500
+An optional LLM helps with notes,
+but it can never invent a measurement.
+
+31
+00:02:30,300 --> 00:02:37,500
+For a tailor earning six thousand rupees a month, one avoided
+remake can be worth more than a month of Naap.
+
+32
+00:02:38,000 --> 00:02:44,000
+Next: Marathi, Bengali, Tamil and Telugu,
+and offline speech for low-connectivity markets,
+
+33
+00:02:44,000 --> 00:02:49,500
+rolled out through the tailoring schools
+and self-help groups where tailors already learn.
+
+34
+00:02:50,500 --> 00:02:57,000
+Hands on the tape. Naap writes it down.
